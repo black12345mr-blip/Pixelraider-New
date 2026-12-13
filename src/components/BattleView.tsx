@@ -1367,7 +1367,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             <img
               src={MYTHIC_EVENT_ASSETS.eventBanner}
               alt="My-th Event"
-              className="w-10 h-8 sm:w-14 sm:h-9 object-cover border border-amber-300/70 shrink-0"
+              className="w-10 h-8 sm:w-14 sm:h-9 object-cover object-top border border-amber-300/70 shrink-0"
             />
             <div className="text-left leading-tight hidden sm:block">
               <div className="flex items-center gap-1">

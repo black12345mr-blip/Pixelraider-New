@@ -323,7 +323,7 @@ export const SummonView: React.FC<SummonViewProps> = ({
               <img
                 src={MYTHIC_EVENT_ASSETS.gachaBanner}
                 alt="My-th & Reiwa Event Wish Banner"
-                className="w-full h-32 sm:h-40 object-cover object-center opacity-90"
+                className="w-full h-32 sm:h-40 object-cover object-[50%_24%] opacity-90"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D14]/90 via-[#0B0D14]/45 to-transparent flex items-center p-3 sm:p-4">
                 <div className="space-y-1 max-w-md">

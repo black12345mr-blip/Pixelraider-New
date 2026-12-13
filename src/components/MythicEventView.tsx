@@ -328,8 +328,8 @@ export const MythicEventView: React.FC<MythicEventViewProps> = ({
               <div className="relative rounded-lg overflow-hidden border-2 border-amber-500/60 shadow-lg group">
                 <img
                   src={MYTHIC_EVENT_ASSETS.eventBanner}
-                  alt="Pixel Rider Special Event: Mythic Rising"
-                  className="w-full h-44 sm:h-56 object-cover object-center"
+                  alt="Pixel Rider Special Event: Kamen Rider My-th"
+                  className="w-full h-44 sm:h-56 object-cover object-[50%_24%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0C0E1B] via-[#0C0E1B]/45 to-transparent flex flex-col sm:flex-row items-start sm:items-end justify-end sm:justify-between gap-3 p-4">
                   <div className="space-y-1">
@@ -341,7 +341,7 @@ export const MythicEventView: React.FC<MythicEventViewProps> = ({
                       PIXEL RIDER: SPECIAL EVENT - MYTHIC RISING!
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-200 max-w-2xl drop-shadow">
-                      ปราบ 3 อสูรโบราณสะสม Mythic Tokens แลกของรางวัล และไปสุ่มตัวละครอีเวนต์ My-th + 7 ไรเดอร์ยุคเรวะได้ที่เมนู SUMMON!
+                      ปะทะ 3 นักรบ 12 นักษัตร (ดัตต์ · ทีกุรุ · จาโอ) สะสม Mythic Tokens แลกของรางวัล และสุ่มตัวละคร My-th + 7 ไรเดอร์ยุคเรวะได้ที่เมนู SUMMON!
                     </p>
                   </div>
 
@@ -438,24 +438,39 @@ export const MythicEventView: React.FC<MythicEventViewProps> = ({
                     {/* Boss Preview */}
                     <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="bg-[#0C0E1B] border border-[#232948] p-3 rounded flex items-center gap-3">
-                        {MYTHIC_EVENT_ASSETS.monsters[selectedStage.bossEnemy.spriteId as keyof typeof MYTHIC_EVENT_ASSETS.monsters] && (
-                          <img
-                            src={MYTHIC_EVENT_ASSETS.monsters[selectedStage.bossEnemy.spriteId as keyof typeof MYTHIC_EVENT_ASSETS.monsters]}
-                            alt={selectedStage.bossEnemy.name}
-                            className="w-16 h-16 object-contain"
-                          />
+                        {selectedStage.id === 'ev-stage-ex' ? (
+                          <div className="flex items-end -space-x-3 shrink-0 px-1">
+                            {(['myth-frost-wolf', 'myth-aurum-lion', 'myth-crimson-specter'] as const).map((key) => (
+                              <img
+                                key={key}
+                                src={MYTHIC_EVENT_ASSETS.monsters[key]}
+                                alt={key}
+                                style={{ imageRendering: 'pixelated' }}
+                                className="w-11 h-16 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]"
+                              />
+                            ))}
+                          </div>
+                        ) : (
+                          MYTHIC_EVENT_ASSETS.monsters[selectedStage.bossEnemy.spriteId as keyof typeof MYTHIC_EVENT_ASSETS.monsters] && (
+                            <img
+                              src={MYTHIC_EVENT_ASSETS.monsters[selectedStage.bossEnemy.spriteId as keyof typeof MYTHIC_EVENT_ASSETS.monsters]}
+                              alt={selectedStage.bossEnemy.name}
+                              style={{ imageRendering: 'pixelated' }}
+                              className="w-16 h-20 object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
+                            />
+                          )
                         )}
-                        <div>
+                        <div className="min-w-0">
                           <span className="bg-rose-600/80 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
                             EVENT BOSS
                           </span>
-                          <div className="text-xs font-bold text-white mt-1">
+                          <div className="text-xs font-bold text-white mt-1 leading-snug">
                             {selectedStage.bossEnemy.name}
                           </div>
                           <div className="text-[10px] text-amber-300 font-mono">
                             HP: {selectedStage.bossEnemy.hp.toLocaleString()} · ATK: {selectedStage.bossEnemy.atk}
                           </div>
-                          <div className="text-[10px] text-slate-400 mt-0.5">
+                          <div className="text-[10px] text-slate-400 mt-0.5 truncate">
                             สกิล: {selectedStage.bossEnemy.skillName}
                           </div>
                         </div>
@@ -544,7 +559,8 @@ export const MythicEventView: React.FC<MythicEventViewProps> = ({
                           <img
                             src={MYTHIC_EVENT_ASSETS.riders[item.charId as keyof typeof MYTHIC_EVENT_ASSETS.riders]}
                             alt={item.name}
-                            className="w-14 h-16 object-contain"
+                            style={{ imageRendering: 'pixelated' }}
+                            className="w-14 h-16 object-contain shrink-0"
                           />
                         ) : (
                           <div className="w-12 h-12 rounded bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300">
